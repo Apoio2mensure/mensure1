@@ -50,7 +50,7 @@ a { text-decoration: none; color: inherit; }
 .svc-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .svc-card h3 { font-size: 1.05rem; font-weight: 600; color: var(--dark); margin-bottom: 10px; }
 .svc-card p { font-size: .86rem; color: var(--muted); line-height: 1.65; }
-/* FIX 4: svc-link como ancora clicavel */
+/* svc-link como ancora clicavel */
 .svc-link { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600; color: var(--teal); margin-top: 16px; transition: color .2s, gap .2s; }
 .svc-link:hover { color: var(--teal2); gap: 10px; }
 
@@ -166,7 +166,6 @@ a { text-decoration: none; color: inherit; }
 .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal); }
 .form-group select option { background: var(--dark); color: #fff; }
 .form-group textarea { resize: vertical; min-height: 90px; }
-/* FIX 5 */
 .form-submit { width: 100%; background: #d24019; color: #fff; border: none; padding: 14px; border-radius: 7px; font-family: 'DM Sans', sans-serif; font-size: .92rem; font-weight: 600; cursor: pointer; transition: background .2s, transform .15s; margin-top: 6px; }
 .form-submit:hover { background: var(--orange2); transform: translateY(-1px); }
 .form-submit:disabled { opacity: .7; cursor: not-allowed; transform: none; }

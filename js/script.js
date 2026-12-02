@@ -3,7 +3,7 @@
 var MESES_ABREV = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 
 // Proxies com fallback
-// NOTA (jul/2026): corsproxy.io mudou o formato da URL para exigir "?url="
+// corsproxy.io mudou o formato da URL para exigir "?url="
 // e, no plano gratuito, passou a atender só origens de desenvolvimento
 // (localhost, GitHub Pages, CodeSandbox etc.) — não mais domínios de
 // produção como o nosso. Por isso ele foi removido da lista abaixo e
@@ -249,7 +249,7 @@ function parseRSS(contents) {
   return items.map(function(item){
     var rawT = item.querySelector('title') ? (item.querySelector('title').textContent || '').trim() : 'Sem t&#237;tulo';
     var title = esc(rawT);
-    var link = getRSSItemLink(item);
+    var link = esc(getRSSItemLink(item));
     
     // Pega o conteúdo bruto da descrição (onde o Contábeis insere a imagem)
     var rawD = item.querySelector('description') ? (item.querySelector('description').textContent || '') : '';
@@ -266,7 +266,7 @@ function parseRSS(contents) {
     
     // Se a imagem existir, extrai, se não, usa o ícone
     var mel = item.getElementsByTagNameNS('http://search.yahoo.com/mrss/','content')[0];
-    var imgUrl = safeUrl(mel ? (mel.getAttribute('url')||'') : (imgMatch ? imgMatch[1] : ''));
+    var imgUrl = esc(safeUrl(mel ? (mel.getAttribute('url')||'') : (imgMatch ? imgMatch[1] : '')));
     
     var icon = NEWS_ICONS[cat] || NEWS_ICONS.Contabilidade;
     var imgH = imgUrl !== '#' ? '<img src="'+imgUrl+'" alt="'+title+'" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">' : icon;
@@ -285,7 +285,7 @@ async function loadNews() {
   var grid = document.getElementById('news-grid');
   if (!grid) return;
   
-  // A URL direta e imbatível do SEU Cloudflare Worker!
+  // Worker de noticias
   var RSS = 'https://hidden-grass-15f0.apoio2.workers.dev/';
   
   // 1. Tenta ler do cache primeiro (valido por 2 horas)
@@ -331,7 +331,7 @@ async function loadNews() {
   grid.innerHTML = fallbackNews();
 }
 
-// ── FIX 4: "Saiba mais" scroll + pre-seleciona assunto ───────────────────────
+// ── "Saiba mais" scroll + pre-seleciona assunto ───────────────────────
 function initSvcLinks() {
   document.querySelectorAll('.svc-link[data-assunto]').forEach(function(link){
     link.addEventListener('click', function(){
@@ -348,7 +348,7 @@ function initSvcLinks() {
   });
 }
 
-// ── FIX 5: Formulario via mailto ─────────────────────────────────────────────
+// ── Formulario via mailto ─────────────────────────────────────────────
 function initForm() {
   var btn = document.getElementById('form-submit-btn');
   if (!btn) return;

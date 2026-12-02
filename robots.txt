@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /login-funcionarios.html
+Disallow: /area-funcionarios.html
 
 Sitemap: https://portal.mensure.com.br/sitemap.xml

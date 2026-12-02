@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self' https: data:; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://economia.awesomeapi.com.br https://api.allorigins.win https://corsproxy.io https://www.gov.br https://www.contabeis.com.br;">
-    <meta name="referrer" content="no-referrer-when-downgrade">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Consultar CNPJ e Inscri&#231;&#227;o Estadual | Mensure Assessoria Cont&#225;bil</title>
     <meta name="description" content="Consulte CNPJ, inscrição estadual (SP e outros estados) e o regime tributário de empresas. Atalhos organizados pela Mensure, de Ribeirão Preto.">
@@ -463,7 +463,7 @@
             line-height: 1.65;
         }
 
-        /* FIX 4: svc-link como ancora clicavel */
+        /* svc-link como ancora clicavel */
         .svc-link {
             display: inline-flex;
             align-items: center;
@@ -1067,8 +1067,7 @@
             min-height: 90px;
         }
 
-        /* FIX 5 */
-        .form-submit {
+                .form-submit {
             width: 100%;
             background: var(--orange);
             color: #fff;
@@ -1481,7 +1480,7 @@
 <header class="site-header" id="topo">
   <a class="sh-skip" href="#conteudo">Ir para o conte&#250;do</a>
   <div class="sh-inner">
-    <a class="sh-logo" href="/" aria-label="Mensure Assessoria Contábil - página inicial">
+    <a class="sh-logo" href="/" aria-label="Mensure Assessoria Contábil, página inicial">
       <span class="sh-ln">Mensure<em>&#174;</em></span>
       <span class="sh-ls">Assessoria Cont&#225;bil</span>
       <span class="sh-lt">Contabilizando sucessos com excel&#234;ncia.</span>
@@ -1518,9 +1517,9 @@
           <button class="sh-sub-btn" type="button" aria-label="Abrir submenu Portal do Cliente" aria-expanded="false" aria-controls="sh-sub-portal"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <ul class="sh-sub" id="sh-sub-portal">
             <li><a href="https://onvio.com.br/clientcenter/pt/auth?r=%2Fhome" target="_blank" rel="noopener noreferrer">1. Onvio Documentos</a></li>
-            <li><a href="https://passport.nibo.com.br/Account/Login" target="_blank" rel="noopener noreferrer">2. NFSE Emissor - NIBO</a></li>
-            <li><a href="https://www.notaeletronica.com.br/ribeiraopreto/Login/Login_NFE.aspx" target="_blank" rel="noopener noreferrer">3. NFSE Emissor - Nota Control RP</a></li>
-            <li><a href="https://www.nfse.gov.br/EmissorNacional/Login" target="_blank" rel="noopener noreferrer">4. NFSE Emissor - Portal Nacional</a></li>
+            <li><a href="https://passport.nibo.com.br/Account/Login" target="_blank" rel="noopener noreferrer">2. Emissor de NFS-e (NIBO)</a></li>
+            <li><a href="https://www.notaeletronica.com.br/ribeiraopreto/Login/Login_NFE.aspx" target="_blank" rel="noopener noreferrer">3. Emissor de NFS-e (Nota Control RP)</a></li>
+            <li><a href="https://www.nfse.gov.br/EmissorNacional/Login" target="_blank" rel="noopener noreferrer">4. Emissor de NFS-e (Portal Nacional)</a></li>
           </ul>
         </li>
         <li><a href="/#login">Login</a></li>
@@ -1581,7 +1580,7 @@
                     <h3>Consulte a Inscri&#231;&#227;o Estadual (SP)</h3>
                     <p>Consulte os dados cadastrais e a situa&#231;&#227;o da inscri&#231;&#227;o estadual de empresas
                         registradas no Estado de S&#227;o Paulo.</p>
-                    <a href="https://www.cadesp.fazenda.sp.gov.br/(S(0iitczu0wspud05qwwvpql5f))/Pages/Cadastro/Consultas/ConsultaPublica/ConsultaPublica.aspx"
+                    <a href="https://www.cadesp.fazenda.sp.gov.br/Pages/Cadastro/Consultas/ConsultaPublica/ConsultaPublica.aspx"
                         target="_blank" rel="noopener noreferrer" class="svc-link">Pesquise aqui &#8594;</a>
                 </div>
 
@@ -1871,7 +1870,7 @@
             return items.map(function (item) {
                 var rawT = item.querySelector('title') ? (item.querySelector('title').textContent || '').trim() : 'Sem t&#237;tulo';
                 var title = esc(rawT);
-                var link = getRSSItemLink(item);
+                var link = esc(getRSSItemLink(item));
                 var rawD = item.querySelector('description') ? (item.querySelector('description').textContent || '') : '';
                 var clean = rawD.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').replace(/Leia mais em https?:\/\/\S+/gi, '').trim();
                 var desc = esc(clean.substring(0, 120) + (clean.length > 120 ? '\u2026' : ''));
@@ -1880,7 +1879,7 @@
                 var cat = catTxt || categorizeNews(rawT, '');
                 var dl = esc(formatNewsDate(pd));
                 var mel = item.getElementsByTagNameNS('http://search.yahoo.com/mrss/', 'content')[0];
-                var imgUrl = safeUrl(mel ? (mel.getAttribute('url') || '') : '');
+                var imgUrl = esc(safeUrl(mel ? (mel.getAttribute('url') || '') : ''));
                 var icon = NEWS_ICONS[cat] || NEWS_ICONS.Contabilidade;
                 var imgH = imgUrl !== '#' ? '<img src="' + imgUrl + '" alt="' + title + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">' : icon;
                 return '<a href="' + link + '" target="_blank" rel="noopener noreferrer" class="news-card" style="display:block;">'
@@ -1941,7 +1940,7 @@
             grid.innerHTML = fallbackNews();
         }
 
-        // ── FIX 4: "Saiba mais" scroll + pre-seleciona assunto ───────────────────────
+        // ── "Saiba mais" scroll + pre-seleciona assunto ───────────────────────
         function initSvcLinks() {
             document.querySelectorAll('.svc-link[data-assunto]').forEach(function (link) {
                 link.addEventListener('click', function () {
@@ -1958,7 +1957,7 @@
             });
         }
 
-        // ── FIX 5: Formulario via mailto ─────────────────────────────────────────────
+        // ── Formulario via mailto ─────────────────────────────────────────────
         function initForm() {
             var btn = document.getElementById('form-submit-btn');
             if (!btn) return;
