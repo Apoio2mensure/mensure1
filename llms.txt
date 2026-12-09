@@ -29,6 +29,7 @@ Versão completa deste resumo, com mais detalhes: [llms-full.txt](https://portal
 ## Blog
 
 - [Blog da Mensure](https://portal.mensure.com.br/blog/): artigos informativos sobre impostos, contabilidade e gestão empresarial
+- [Fator R para médicos: como pagar menos impostos no Simples Nacional?](https://portal.mensure.com.br/fator-r-para-medicos/): Médico pode pagar menos impostos no Simples Nacional? Entenda o Fator R e a regra dos 28%. Mensure Contabilidade em Ribeirão Preto desde 1990.
 - [Contabilidade para médicos: pague menos imposto, dentro da lei](https://portal.mensure.com.br/contabilidade-para-medicos/): Pagando até 27,5% no CPF? Contabilidade para médicos: CNPJ, Fator R e impostos em dia. Marque sua reunião e tire suas dúvidas pelo WhatsApp da Mensure.
 - [Equiparação hospitalar: como funciona e quais clínicas podem ter direito?](https://portal.mensure.com.br/equiparacao-hospitalar/): Entenda como funciona a equiparação hospitalar, quem pode se enquadrar, quais serviços são elegíveis e como reduzir a base de IRPJ e CSLL no Lucro Presumido.
 <!-- BLOG-FIM -->
@@ -178,6 +179,7 @@ A Mensure integra a tradição do atendimento presencial ao ecossistema digital 
 ## Blog
 
 - [Blog da Mensure](https://portal.mensure.com.br/blog/): artigos informativos sobre impostos, contabilidade e gestão empresarial
+- [Fator R para médicos: como pagar menos impostos no Simples Nacional?](https://portal.mensure.com.br/fator-r-para-medicos/): Médico pode pagar menos impostos no Simples Nacional? Entenda o Fator R e a regra dos 28%. Mensure Contabilidade em Ribeirão Preto desde 1990.
 - [Contabilidade para médicos: pague menos imposto, dentro da lei](https://portal.mensure.com.br/contabilidade-para-medicos/): Pagando até 27,5% no CPF? Contabilidade para médicos: CNPJ, Fator R e impostos em dia. Marque sua reunião e tire suas dúvidas pelo WhatsApp da Mensure.
 - [Equiparação hospitalar: como funciona e quais clínicas podem ter direito?](https://portal.mensure.com.br/equiparacao-hospitalar/): Entenda como funciona a equiparação hospitalar, quem pode se enquadrar, quais serviços são elegíveis e como reduzir a base de IRPJ e CSLL no Lucro Presumido.
 <!-- BLOG-FIM -->

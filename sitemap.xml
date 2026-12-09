@@ -63,26 +63,32 @@
   <!-- BLOG-INICIO -->
   <url>
     <loc>https://portal.mensure.com.br/blog/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://portal.mensure.com.br/blog/artigos/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://portal.mensure.com.br/blog/areas-de-interesse/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://portal.mensure.com.br/blog/sobre/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://portal.mensure.com.br/fator-r-para-medicos/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
